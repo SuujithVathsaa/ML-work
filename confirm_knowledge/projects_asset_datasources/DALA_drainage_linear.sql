@@ -23,7 +23,7 @@
         feature.feature_type_code = 'DALA'.
      A2 Resolved: central_site.display_address does not exist (ORA-00904),
         so the query uses central_site.site_address.
-     A4 No observations: every DALA observation is marked NO in the workbook.
+     A4 No observations: the workbook lists none for DALA.
    ===================================================================== */
 SELECT
     site.site_code,
