@@ -12,3 +12,8 @@ These are unverified facts and how to check each one. Update this file as each o
 | Q6 | What coordinate system is set in Map System Settings? Presumably British National Grid. | Labelling the Easting and Northing columns | The Confirm Map System Settings screen |
 | Q7 | Does the Data Source editor accept `--` comments inside the SQL? | Whether paste-ready SQL can keep its comments | Try it once |
 | Q8 | Does `site.site_class_code` differ from `feature.site_class_code`? | Which one the "site class" column should use | Compare the two values for the same features |
+| Q9 | What are the columns of `gang_job` and `allocated_task`, and what are the gang, route, allocation-rule, booking and shift-pattern tables called in this version? | Every gang SQL template in `06_gangs_and_work_allocation.md` has `<placeholder>` columns until this is known | Run section G of `schema_snapshot/extract_schema.sql`, or build the full snapshot |
+| Q10 | Does this council's UI say "Gang" or "Team"? | Wording in answers | Look at the Gang Allocation folder |
+| Q11 | Is the "Allocated to Team/Gang" job status configured, with Commit, Outstanding and Send Jobs to Device for Gang ticked? | Allocation events and the `gang_job` / `allocated_task` tables depend on it | Contract Management System Settings |
+| Q12 | Is the council scheduling with ConfirmWorkzone, the desktop Scheduling screen, or only allocation rules? | They must not be mixed; decides which table to report from | Ask the scheduler; check ConfirmWorkzone security rights |
+| Q13 | Which Confirm version is the council on? | The manuals are v21 to v26; screens differ | Help > About |

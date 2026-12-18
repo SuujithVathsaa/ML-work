@@ -1,6 +1,7 @@
 # Confirm knowledge base
 
-This folder is a working knowledge base for a future Confirm reporting agent. It holds the Confirm (Brightly/Pitney
+This folder is the knowledge base for the **Confirm agent** (`../.claude/agents/confirm-agent.md`; start a session in this repo and
+ask for the `confirm-agent`, or just ask a Confirm question). It holds the Confirm (Brightly/Pitney
 Bowes infrastructure asset management) source documents, everything established about the schema so far, the rules
 for writing Confirm Data Sources, proven query patterns, and live projects.
 
@@ -19,7 +20,10 @@ for writing Confirm Data Sources, proven query patterns, and live projects.
 | `03_query_patterns.md` | Reusable patterns: one row per feature, current condition, latest N inspections, the batch-join bug |
 | `04_web_api.md` | What the Web API covers (writes, not reporting) and the terms it confirms |
 | `05_open_questions.md` | Unverified facts and how to check each one |
-| `sources/` | Original documents: the PDFs, the API YAML, the asset workbook, extracted text, and all 28 schema diagram pages as PNG |
+| `06_gangs_and_work_allocation.md` | How gangs (teams) work: lookup, routes, allocation rules, scheduling, bookings, ConfirmWorkzone, `gang_job` / `allocated_task`, troubleshooting |
+| `07_configuration_guide.md` | Module map, configuration order, job status flags, inspections, enquiries, security, system settings, scheduled tasks |
+| `schema_snapshot/` | SQL to export **every** table, column, key and lookup from your database, and a builder that turns the export into per-table pages and a relationship map |
+| `sources/` | Original documents: the PDFs, the API YAML, the asset workbook, extracted text (including the Siemens manuals in `sources/text/siemens_manuals/`), and all 28 schema diagram pages as PNG |
 | `projects_asset_datasources/` | Information Team asset data sources (inventory, discovery SQL, per-asset queries) |
 
 ## Environment facts (this council)

@@ -63,6 +63,19 @@ PK = primary key. "→" = join. The tags are explained in `README.md`.
 - `defect`: PK `defect_number`. Columns `insp_batch_no`, `site_code`, `plot_number`, `defect_date`, `defect_type`, `defect_easting`, `defect_northing`, `observe_type_key`, `job_number`.
 - Related defect tables: `defect_type`, `defect_attribute`.
 
+## Gangs, allocation and bookings (manual: Works Management v21.20; see `06_gangs_and_work_allocation.md`)
+
+Table names below are named in the manuals; **column names are not documented there** and are **[assumed]** until the snapshot or
+discovery query is run (`05_open_questions.md` Q9).
+
+| Table | Meaning | Documented facts |
+|---|---|---|
+| `gang_job` | Current allocation of a job (or of its items) to a gang, or the last gang to work a completed job | several rows per job when items go to different gangs or slots; deleted on suspend/reject; unchanged by pause and complete **[WM]** |
+| `allocated_task` | Scheduled and worked periods of a job per gang (used by ConfirmWorkzone) | `end_date` blank = the one current row per job; closed rows have an `end_date` **[WM]** |
+| gang lookup (name **[assumed]** `gang`) | code (4 chars), name (30), beat flag, contractor, device action officer, home easting/northing, "scheduler requires job site on route" | **[WM]** |
+| gang route, allocation rule, booking resource / type / slot, shift pattern and slot, contractor tables | | names **[assumed]** |
+| `action_officer` | the people (officers); a gang's *Device Action Officer* is one of them | **[live]** |
+
 ## Core joins
 
 ```
