@@ -119,7 +119,7 @@ FROM   /* zones and jobs matched by bounding box first, exact shape test only on
                feature zone
         WHERE  zone.site_code = p.zone_site
           AND  zone.plot_number = p.zone_plot
-          AND  sdo_geom.relate(zone.sp_geography, 'CONTAINS', Sdo_geometry(2001, 27700, Sdo_point_type(p.job_easting, p.job_northing, NULL), NULL, NULL), 0.005) = 'CONTAINS') jz
+          AND  sdo_geom.relate(zone.sp_geography, 'CONTAINS', Sdo_geometry(2001, zone.sp_geography.sdo_srid, Sdo_point_type(p.job_easting, p.job_northing, NULL), NULL, NULL), 0.005) = 'CONTAINS') jz
        join feature feature2 ON feature2.site_code = jz.site_code AND feature2.plot_number = jz.plot_number
        left join insp_route_feat ON feature2.site_code = insp_route_feat.site_code AND feature2.plot_number = insp_route_feat.plot_number
        left join job_attribute ON jz.job_number = job_attribute.job_number AND job_attribute.param_type_code = 'IMP'

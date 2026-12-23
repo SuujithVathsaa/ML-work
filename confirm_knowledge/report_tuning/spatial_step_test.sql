@@ -36,4 +36,4 @@ FROM  (SELECT /*+ NO_MERGE LEADING(p zone) USE_NL(zone) */
                feature zone
         WHERE  zone.site_code = p.zone_site
           AND  zone.plot_number = p.zone_plot
-          AND  sdo_geom.relate(zone.sp_geography, 'CONTAINS', Sdo_geometry(2001, 27700, Sdo_point_type(p.job_easting, p.job_northing, NULL), NULL, NULL), 0.005) = 'CONTAINS') m
+          AND  sdo_geom.relate(zone.sp_geography, 'CONTAINS', Sdo_geometry(2001, zone.sp_geography.sdo_srid, Sdo_point_type(p.job_easting, p.job_northing, NULL), NULL, NULL), 0.005) = 'CONTAINS') m
